@@ -1,88 +1,343 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="NEXORA SHOP — boutique de démonstration mult catégories.">
-<title>NEXORA SHOP — Tout commence ici</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>NEXORA SHOP — Boutique</title>
 <style>
-:root{--ink:#17191d;--muted:#707782;--line:#e9ebef;--soft:#f6f7f9}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink);background:#fff}
-a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
-.top{background:#17191d;color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.04em}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);gap:20px;position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:5}
-.logo{font-size:23px;font-weight:900;letter-spacing:-1.3px}.logo span{font-weight:400}
-nav{display:flex;gap:25px;font-size:13px;color:#4f5661}.actions{display:flex;gap:10px;align-items:center}
-.iconbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-size:13px}
-.hero{margin:28px auto 0;width:min(1440px,94%);min-height:380px;border-radius:22px;overflow:hidden;background:linear-gradient(110deg,#f3f4f6,#dfe3e8);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;padding:clamp(28px,6vw,78px)}
-.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#69717d;font-weight:700}
-h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.065em;margin:18px 0;max-width:620px}
-.hero p{color:#5d6570;max-width:430px;line-height:1.7;font-size:15px}.primary{display:inline-block;background:#17191d;color:white;border:0;border-radius:999px;padding:14px 22px;font-size:13px;font-weight:700;margin-top:12px}
-.hero-art{height:290px;display:grid;place-items:center}.orb{width:min(280px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#d5d9df 65%,#c2c8d1);box-shadow:25px 35px 70px #858d992b;display:grid;place-items:center;font-size:100px}
-.wrap{width:min(1280px,92%);margin:65px auto}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
-h2{font-size:30px;letter-spacing:-.045em;margin:7px 0}.sub{color:var(--muted);font-size:13px}
-.categories{display:flex;gap:9px;overflow:auto;padding:3px 0 18px}.cat{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:11px 17px;border-radius:999px;font-size:12px}.cat.active,.cat:hover{background:#17191d;color:#fff;border-color:#17191d}
-.toolbar{display:flex;gap:10px;align-items:center}.search{border:1px solid var(--line);border-radius:999px;padding:12px 16px;width:min(280px,48vw);outline:none}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.product{border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;background:white}.product:hover{transform:translateY(-3px);box-shadow:0 12px 30px #1c25300c}
-.pic{height:210px;background:#f4f5f7;position:relative;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover;display:block}.tag{position:absolute;top:12px;left:12px;background:#fff;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:700}
-.info{padding:15px}.category{font-size:10px;color:#8a919b;text-transform:uppercase;letter-spacing:.12em}.name{font-size:14px;font-weight:700;margin:7px 0}.desc{font-size:11px;color:var(--muted);min-height:30px}.buyrow{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.price{font-size:15px;font-weight:800}.add{border:0;background:#17191d;color:#fff;border-radius:50%;width:34px;height:34px;font-size:19px}
-.empty{grid-column:1/-1;padding:45px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
-.banner{background:#f5f6f8;border-radius:20px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-footer{background:#17191d;color:#fff;padding:45px max(4%,calc((100% - 1280px)/2));display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;font-size:12px}footer p{color:#aeb4bd;max-width:390px;line-height:1.7}
-.overlay{position:fixed;inset:0;background:#1118;z-index:9;display:none}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;padding:25px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.close{border:0;background:#f2f3f5;border-radius:50%;width:34px;height:34px}
-.cartitem{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.thumb{width:62px;height:62px;display:grid;place-items:center;background:#f4f5f7;border-radius:10px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.cartitem small{color:var(--muted)}.qty{display:flex;align-items:center;gap:10px;margin-top:8px}.qty button{border:1px solid var(--line);background:#fff;border-radius:7px;width:25px;height:25px}
-.total{display:flex;justify-content:space-between;font-weight:800;padding:20px 0}.checkout{width:100%;border:0;border-radius:999px;background:#17191d;color:white;padding:15px;font-weight:700}.note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:12px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17191d;color:#fff;padding:12px 18px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:12}.toast.show{opacity:1}
-@media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding:34px 26px}.hero-art{height:220px}.orb{width:190px;font-size:72px}.grid{grid-template-columns:repeat(2,1fr)}.pic{height:170px}.wrap{margin:45px auto}.sectionhead{align-items:start;flex-direction:column}.banner{align-items:start;flex-direction:column}}
-@media(max-width:420px){.grid{gap:10px}.pic{height:145px}.info{padding:11px}.name{font-size:12px}.desc{font-size:10px}.logo{font-size:20px}}
+:root{--dark:#151515;--muted:#777;--line:#eee;--bg:#fafafa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dark);background:white}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{font-weight:300}
+.header-actions{display:flex;gap:12px;align-items:center}
+.btn{border:0;background:var(--dark);color:white;padding:12px 17px;border-radius:7px;font-weight:700}
+.btn.light{background:white;color:var(--dark);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{padding:65px 6%;background:var(--bg);text-align:center}
+.hero small{letter-spacing:3px;color:var(--muted)}
+.hero h1{font-size:clamp(34px,6vw,65px);margin:18px 0 12px}
+.hero p{color:var(--muted);line-height:1.6}
+main{padding:40px 6%}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:25px}
+#search{padding:13px;border:1px solid var(--line);border-radius:7px;min-width:220px;flex:1}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:white;padding:11px 14px;border-radius:30px}
+.filter.active{background:var(--dark);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{cursor:pointer;min-width:0}
+.product img{width:100%;aspect-ratio:4/4.7;object-fit:cover;background:#f3f3f3;border-radius:9px}
+.product h3{font-size:15px;margin:12px 0 6px}
+.product p{margin:0;color:var(--muted);font-size:13px}
+.price{font-weight:800;margin-top:9px}
+.tag{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+footer{padding:35px 6%;background:#151515;color:white;text-align:center;margin-top:50px}
+footer p{color:#bbb;font-size:12px;line-height:1.6}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:15px}
+.overlay.show{display:flex}
+.panel{background:white;border-radius:12px;width:min(850px,100%);max-height:92vh;overflow:auto;padding:22px;position:relative}
+.close{position:absolute;right:15px;top:12px;border:0;background:#eee;border-radius:50%;width:35px;height:35px;font-size:20px;z-index:2}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding-top:20px}
+.detail-main{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#eee}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow:auto}
+.thumbs img{width:65px;height:65px;object-fit:cover;border-radius:5px;cursor:pointer;border:2px solid transparent}
+.thumbs img.selected{border-color:#111}
+.detail h2{font-size:28px;margin:8px 0}
+.detail p{line-height:1.6;color:#666}
+.detail .price{font-size:23px}
+.cart-row{display:grid;grid-template-columns:75px 1fr auto;gap:13px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-row img{width:75px;height:80px;object-fit:cover;border-radius:6px}
+.cart-row h4{margin:0 0 6px}
+.cart-row small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:9px;margin-top:9px}
+.qty button{border:1px solid var(--line);background:white;border-radius:5px;width:28px;height:28px}
+.remove{border:0;background:none;color:#a33;font-size:12px;margin-top:5px}
+.total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:20px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid input,.form-grid select{width:100%;padding:13px;border:1px solid var(--line);border-radius:6px}
+.form-grid .full{grid-column:1/-1}
+.notice{font-size:12px;color:#777;line-height:1.5;background:#f6f6f6;padding:12px;border-radius:7px}
+.empty{text-align:center;padding:40px 10px;color:#777}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ header{padding:0 4%;height:62px}.logo{font-size:19px}
+ .hero{padding:48px 5%}main{padding:28px 4%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+ .detail{grid-template-columns:1fr;gap:15px}
+ .detail h2{font-size:23px}
+ .panel{padding:17px}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .full{grid-column:auto}
+ .cart-row{grid-template-columns:62px 1fr auto;gap:9px}
+ .cart-row img{width:62px;height:70px}
+}
 </style>
 </head>
 <body>
-<div class="top">LIVRAISON DE DÉMONSTRATION · BIENVENUE CHEZ NEXORA SHOP</div>
-<header><a class="logo" href="#">NEXORA<span> SHOP.</span></a><nav><a href="#boutique">Boutique</a><a href="#categories">Catégories</a><a href="#apropos">À propos</a></nav><div class="actions"><button class="iconbtn" onclick="document.getElementById('search').focus()">⌕</button><button class="iconbtn" onclick="openCart()">Panier <b id="count">0</b></button></div></header>
-<main>
-<section class="hero"><div><div class="eyebrow">LE SHOPPING, EN PLUS SIMPLE</div><h1>Trouvez votre prochain coup de cœur.</h1><p>Mode, high-tech, gaming, maison et bien plus. Découvrez une sélection variée dans un univers clair et moderne.</p><a class="primary" href="#boutique">Explorer la boutique →</a></div><div class="hero-art"><div class="orb">✦</div></div></section>
-<section class="wrap" id="boutique"><div class="sectionhead"><div><div class="eyebrow">SÉLECTION NEXORA</div><h2>La boutique</h2><div class="sub">Articles fictifs pour tester le catalogue et le panier.</div></div><div class="toolbar"><input id="search" class="search" placeholder="Rechercher un produit…" oninput="render()"></div></div>
-<div class="categories" id="categories"></div><div class="grid" id="products"></div></section>
-<section class="wrap" id="apropos"><div class="banner"><div><div class="eyebrow">NEXORA SHOP</div><h2>Un seul endroit. Mille idées.</h2><div class="sub">Une boutique de démonstration prête à être personnalisée.</div></div><a class="primary" href="#boutique">Voir les produits →</a></div></section>
+
+<header>
+ <div class="logo">NEXORA <span>SHOP</span></div>
+ <div class="header-actions">
+  <button class="btn light" onclick="openCart()">Panier (<span id="cartCount">0</span>)</button>
+ </div>
+</header>
+
+<section class="hero">
+ <small>COLLECTION NOUVELLE GÉNÉRATION</small>
+ <h1>Le style, autrement.</h1>
+ <p>Découvrez notre sélection d'accessoires, de technologie et de lifestyle.</p>
+ <button class="btn" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Découvrir la collection</button>
+</section>
+
+<main id="catalogue">
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="Rechercher un produit..." oninput="renderProducts()">
+  <div class="filters" id="filters"></div>
+ </div>
+ <div class="grid" id="products"></div>
 </main>
-<footer><div><div class="logo">NEXORA<span> SHOP.</span></div><p>Une expérience shopping simple et moderne. Cette version est une maquette de démonstration : aucun produit réel n'est vendu et aucun paiement n'est collecté.</p></div><div>© 2026 NEXORA SHOP<br><br>Site de démonstration · Contact à configurer</div></footer>
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawerhead"><h2>Votre panier</h2><button class="close" onclick="closeCart()">✕</button></div><div id="cartitems"></div><div class="total"><span>Total démo</span><span id="total">0,00 €</span></div><button class="checkout" onclick="demoCheckout()">Continuer (démo)</button><p class="note">Le paiement réel n'est pas activé. Ce bouton simule uniquement une étape de commande et ne demande aucune donnée bancaire.</p></aside></div>
-<div class="toast" id="toast"></div>
+
+<footer>
+ <div class="logo">NEXORA <span>SHOP</span></div>
+ <p>Boutique de démonstration — produits fictifs, commandes simulées et aucun paiement réel collecté.</p>
+ <p>© 2026 NEXORA SHOP</p>
+</footer>
+
+<!-- Fiche produit -->
+<div class="overlay" id="detailOverlay" onclick="outsideClose(event,'detailOverlay')">
+ <div class="panel">
+  <button class="close" onclick="closeModal('detailOverlay')">×</button>
+  <div class="detail">
+   <div>
+    <img id="detailImage" class="detail-main" alt="Photo du produit">
+    <div class="thumbs" id="thumbs"></div>
+   </div>
+   <div>
+    <div class="tag" id="detailCategory"></div>
+    <h2 id="detailName"></h2>
+    <div class="price" id="detailPrice"></div>
+    <p id="detailDescription"></p>
+    <p>Produit fictif proposé dans le cadre de la démonstration NEXORA SHOP.</p>
+    <button class="btn" id="detailAdd">Ajouter au panier</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- Panier -->
+<div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')">
+ <div class="panel">
+  <button class="close" onclick="closeModal('cartOverlay')">×</button>
+  <h2>Mon panier</h2>
+  <div id="cartItems"></div>
+  <div class="total"><span>Total</span><span id="cartTotal">0,00 €</span></div>
+  <button class="btn" style="width:100%" id="orderButton" onclick="openOrder()">Continuer vers la commande</button>
+  <p class="notice">Cette boutique est une démonstration. Aucune commande réelle ne sera envoyée.</p>
+ </div>
+</div>
+
+<!-- Formulaire de commande -->
+<div class="overlay" id="orderOverlay" onclick="outsideClose(event,'orderOverlay')">
+ <div class="panel">
+  <button class="close" onclick="closeModal('orderOverlay')">×</button>
+  <h2>Informations de commande</h2>
+  <p style="color:#777">Remplissez le formulaire de démonstration.</p>
+  <form id="orderForm">
+   <div class="form-grid">
+    <input required name="firstname" placeholder="Prénom">
+    <input required name="lastname" placeholder="Nom">
+    <input required type="email" name="email" placeholder="Adresse e-mail" class="full">
+    <input required name="address" placeholder="Adresse" class="full">
+    <input required name="city" placeholder="Ville">
+    <input required name="postal" placeholder="Code postal">
+    <select name="country" class="full">
+     <option value="France">France</option>
+     <option value="Belgique">Belgique</option>
+     <option value="Suisse">Suisse</option>
+     <option value="Luxembourg">Luxembourg</option>
+    </select>
+   </div>
+   <p class="notice">Simulation uniquement : les informations ne sont pas envoyées à un commerçant et aucun paiement n'est effectué.</p>
+   <button class="btn" type="submit" style="width:100%">Valider la simulation</button>
+  </form>
+ </div>
+</div>
+
 <script>
-const photos={
-sneakers:"https://images.unsplash.com/photo-1680204101400-aeac783c9d87?auto=format&fit=crop&w=900&q=80",
-bag:"https://images.unsplash.com/photo-1774259479601-69a44c70bed1?auto=format&fit=crop&w=900&q=80",
-mug:"https://images.unsplash.com/photo-1597269391563-7c7837196d69?auto=format&fit=crop&w=900&q=80",
-headphones:"https://images.unsplash.com/photo-1659186198156-f0372a4fdc5e?auto=format&fit=crop&w=900&q=80",
-gaming:"https://images.unsplash.com/photo-1756436929322-f9089ff1940d?auto=format&fit=crop&w=900&q=80",
-beauty:"https://images.unsplash.com/photo-1598282780498-8eda08ec1941?auto=format&fit=crop&w=900&q=80",
-tech:"https://images.unsplash.com/photo-1788459622834-c92465163b45?auto=format&fit=crop&w=900&q=80"
-};
-const items=[
-{id:1,n:"Sneakers Urban",c:"Mode",p:59.90,img:photos.sneakers,d:"Baskets au style décontracté.",tag:"Populaire"},
-{id:2,n:"Sac minimaliste",c:"Mode",p:34.90,img:photos.bag,d:"Un accessoire simple au quotidien."},
-{id:3,n:"Casque sans fil",c:"High-tech",p:79.90,img:photos.headphones,d:"Écouteurs et musique en mobilité.",tag:"Sélection"},
-{id:4,n:"Montre connectée",c:"High-tech",p:89.90,img:photos.tech,d:"Un compagnon connecté (démo)."},
-{id:5,n:"Manette gaming",c:"Gaming",p:49.90,img:photos.gaming,d:"Accessoire gaming de démonstration."},
-{id:6,n:"Clavier compact",c:"Gaming",p:64.90,img:photos.tech,d:"Un setup propre et minimal."},
-{id:7,n:"Lampe design",c:"Maison",p:39.90,img:photos.mug,d:"Une touche lumineuse pour la pièce."},
-{id:8,n:"Mug céramique",c:"Maison",p:14.90,img:photos.mug,d:"Pour les pauses du quotidien."},
-{id:9,n:"Sérum visage",c:"Beauté",p:22.90,img:photos.beauty,d:"Produit fictif, fiche à remplacer."},
-{id:10,n:"Bracelet classique",c:"Bijoux",p:19.90,img:photos.beauty,d:"Un petit accessoire discret."},
-{id:11,n:"Gourde sport",c:"Sport",p:18.90,img:photos.mug,d:"Pour accompagner les sorties."},
-{id:12,n:"Tapis fitness",c:"Sport",p:29.90,img:photos.gaming,d:"Équipement de démonstration."}
+const photo = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
+
+const products = [
+ {id:1,name:"Casque Nova",category:"Technologie",price:79.90,description:"Un casque audio fictif au design épuré, pensé pour accompagner vos journées.",photos:["photo-1505740420928-5e560c06d30e","photo-1546435770-a3e426bf472b","photo-1484704849700-f032a568e944"]},
+ {id:2,name:"Montre Horizon",category:"Technologie",price:119.90,description:"Une montre connectée de démonstration au style contemporain.",photos:["photo-1523275335684-37898b6baf30","photo-1524805444758-089113d48a6d","photo-1508685096489-7aacd43bd3b1"]},
+ {id:3,name:"Sac Urban",category:"Mode",price:49.90,description:"Un sac polyvalent pour les déplacements du quotidien.",photos:["photo-1553062407-98eeb64c6a62","photo-1548036328-c9fa89d128fa","photo-1584917865442-de89df76afd3"]},
+ {id:4,name:"Sneakers Motion",category:"Mode",price:89.90,description:"Des baskets fictives au look sportif et moderne.",photos:["photo-1542291026-7eec264c27ff","photo-1495555961986-6d4c1ecb7be3","photo-1460353581641-37baddab0fa2"]},
+ {id:5,name:"Lampe Aura",category:"Maison",price:39.90,description:"Une lampe décorative pour créer une ambiance douce.",photos:["photo-1507473885765-e6ed057f782c","photo-1507473885765-e6ed057f782c","photo-1513506003901-1e6a229e2d15"]},
+ {id:6,name:"Enceinte Pulse",category:"Technologie",price:59.90,description:"Une enceinte compacte au design minimaliste.",photos:["photo-1608043152269-423dbba4e7e1","photo-1608156639585-b3a032ef9689","photo-1589003077984-894e133d abad"]},
+ {id:7,name:"Lunettes Solar",category:"Mode",price:34.90,description:"Des lunettes de soleil fictives à l'allure intemporelle.",photos:["photo-1511499767150-a48a237f0083","photo-1517841905240-472988babdf9","photo-1473496169904-658ba7c44d8a"]},
+ {id:8,name:"Gourde Flow",category:"Lifestyle",price:24.90,description:"Une gourde réutilisable pour accompagner vos activités.",photos:["photo-1602143407151-7111542de6e8","photo-1523362628745-0c100150b504","photo-1608270586620-248524c67de9"]},
+ {id:9,name:"Clavier Studio",category:"Technologie",price:69.90,description:"Un clavier de bureau fictif au style soigné.",photos:["photo-1587829741301-dc798b83add3","photo-1595225476474-87563907a212","photo-1511467687858-23d96c32e4ae"]},
+ {id:10,name:"Fauteuil Cloud",category:"Maison",price:199.90,description:"Un fauteuil décoratif pour un intérieur contemporain.",photos:["photo-1505693416388-ac5ce068fe85","photo-1567538096630-e0c55bd6374c","photo-1598300056393-4aac492f4344"]},
+ {id:11,name:"Portefeuille Slim",category:"Mode",price:29.90,description:"Un portefeuille compact et discret.",photos:["photo-1627123424574-724758594e93","photo-1553062407-98eeb64c6a62","photo-1622560480654-d96214fdc887"]},
+ {id:12,name:"Appareil instantané",category:"Technologie",price:99.90,description:"Un appareil photo instantané fictif pour immortaliser vos moments.",photos:["photo-1516035069371-29a1b244cc32","photo-1510127034890-1e5899a88a20","photo-1452780212940-6f5c0d14d848"]},
+ {id:13,name:"Diffuseur Zen",category:"Maison",price:44.90,description:"Un objet décoratif pour une atmosphère apaisante.",photos:["photo-1608571423902-eed4a5ad8108","photo-1602874801007-bd458bb1b8b6","photo-1603006905003-be475563bc59"]},
+ {id:14,name:"Tapis Nomad",category:"Maison",price:74.90,description:"Un tapis décoratif fictif pour personnaliser votre espace.",photos:["photo-1600166898405-da9535204843","photo-1600210492486-724fe5c67fb0","photo-1600607687939-ce8a6c25118c"]},
+ {id:15,name:"Sacoche Explorer",category:"Lifestyle",price:54.90,description:"Une sacoche pratique pour les sorties et les voyages.",photos:["photo-1553062407-98eeb64c6a62","photo-1551232864-3f0890e580d9","photo-1544816155-12df9643f363"]},
+ {id:16,name:"Lampe de bureau",category:"Maison",price:32.90,description:"Une lampe de bureau au design sobre.",photos:["photo-1507473885765-e6ed057f782c","photo-1494438639946-1ebd1d20bf85","photo-1513506003901-1e6a229e2d15"]},
+ {id:17,name:"Sac de sport",category:"Lifestyle",price:42.90,description:"Un sac fictif pour transporter vos affaires de sport.",photos:["photo-1553062407-98eeb64c6a62","photo-1547949003-9792a18a2601","photo-1581605405669-fcdf81165afa"]},
+ {id:18,name:"Support ordinateur",category:"Technologie",price:27.90,description:"Un support de bureau pour organiser votre espace de travail.",photos:["photo-1527864550417-7fd91fc51a46","photo-1496181133206-80ce9b88a853","photo-1517336714731-489689fd1ca8"]},
+ {id:19,name:"Coussin Soft",category:"Maison",price:19.90,description:"Un coussin décoratif pour votre intérieur.",photos:["photo-1584100936595-c0654b55a2e2","photo-1583847268964-b28dc8f51f92","photo-1616486338812-3dadae4b4ace"]},
+ {id:20,name:"Carnet Atelier",category:"Lifestyle",price:14.90,description:"Un carnet fictif pour noter vos idées et projets.",photos:["photo-1531346878377-a5be20888e57","photo-1517842645767-c639042777db","photo-1544816155-12df9643f363"]}
 ];
-let category="Tout",cart={};
-const money=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
-function renderCats(){let cats=["Tout",...new Set(items.map(x=>x.c))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="cat ${c===category?"active":""}" onclick="category='${c}';render()">${c}</button>`).join("")}
-function render(){renderCats();let q=document.getElementById("search").value.toLowerCase();let shown=items.filter(x=>(category==="Tout"||x.c===category)&&(x.n+" "+x.c+" "+x.d).toLowerCase().includes(q));document.getElementById("products").innerHTML=shown.length?shown.map(x=>`<article class="product"><div class="pic"><img src="${x.img}" alt="${x.n}" loading="lazy" onerror="this.style.display='none'">${x.tag?`<span class="tag">${x.tag}</span>`:""}</div><div class="info"><div class="category">${x.c}</div><div class="name">${x.n}</div><div class="desc">${x.d}</div><div class="buyrow"><span class="price">${money(x.p)}</span><button class="add" aria-label="Ajouter ${x.n}" onclick="add(${x.id})">+</button></div></div></article>`).join(""):'<div class="empty">Aucun produit trouvé.</div>'}
-function add(id){cart[id]=(cart[id]||0)+1;updateCart();toast("Ajouté au panier")}
-function updateCart(){let n=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("count").textContent=n;let selected=items.filter(x=>cart[x.id]);document.getElementById("cartitems").innerHTML=selected.length?selected.map(x=>`<div class="cartitem"><div class="thumb"><img src="${x.img}" alt=""></div><div style="flex:1"><b>${x.n}</b><br><small>${money(x.p)}</small><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button>${cart[x.id]}<button onclick="changeQty(${x.id},1)">+</button><button onclick="removeItem(${x.id})" style="margin-left:auto;width:auto;padding:0 8px">Retirer</button></div></div></div>`).join(""):'<p class="sub" style="padding:25px 0">Votre panier est vide pour le moment.</p>';document.getElementById("total").textContent=money(selected.reduce((s,x)=>s+x.p*cart[x.id],0))}
-function changeQty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];updateCart()}function removeItem(id){delete cart[id];updateCart()}
-function openCart(){document.getElementById("overlay").classList.add("show");updateCart()}function closeCart(){document.getElementById("overlay").classList.remove("show")}
-function toast(s){let t=document.getElementById("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1500)}
-function demoCheckout(){if(!Object.keys(cart).length){toast("Votre panier est vide");return}alert("Commande de démonstration ! Aucun paiement n'a été effectué. Pour vendre réellement, il faudra configurer un prestataire de paiement et les informations légales.");}
-render();updateCart();
+
+// Corrige une éventuelle faute de saisie dans l'identifiant photo.
+products[5].photos[2]="photo-1589003077984-894e133dabab";
+
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("nexora-cart") || "{}") || {}; }
+catch { cart = {}; }
+
+let activeCategory="Tous";
+let currentProduct=null;
+let currentPhoto=0;
+
+const money = n => n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const getProduct = id => products.find(p=>p.id===Number(id));
+
+function saveCart(){
+ localStorage.setItem("nexora-cart",JSON.stringify(cart));
+ updateCartCount();
+}
+
+function updateCartCount(){
+ document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+}
+
+function setupFilters(){
+ const categories=["Tous",...new Set(products.map(p=>p.category))];
+ document.getElementById("filters").innerHTML=categories.map(c=>
+  `<button class="filter ${c===activeCategory?"active":""}" onclick="setCategory('${c}')">${c}</button>`
+ ).join("");
+}
+
+function setCategory(category){
+ activeCategory=category;
+ setupFilters();
+ renderProducts();
+}
+
+function renderProducts(){
+ const term=document.getElementById("search").value.toLowerCase();
+ const filtered=products.filter(p=>
+  (activeCategory==="Tous"||p.category===activeCategory) &&
+  (p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term))
+ );
+ document.getElementById("products").innerHTML=filtered.length?filtered.map(p=>`
+  <article class="product" onclick="openDetail(${p.id})">
+   <img src="${photo(p.photos[0])}" alt="${p.name}" loading="lazy">
+   <div class="tag">${p.category}</div>
+   <h3>${p.name}</h3>
+   <p>Voir le produit →</p>
+   <div class="price">${money(p.price)}</div>
+  </article>
+ `).join(""):`<p>Aucun produit trouvé.</p>`;
+}
+
+function showModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function outsideClose(event,id){if(event.target.id===id)closeModal(id)}
+
+function openDetail(id){
+ currentProduct=getProduct(id);
+ currentPhoto=0;
+ document.getElementById("detailCategory").textContent=currentProduct.category;
+ document.getElementById("detailName").textContent=currentProduct.name;
+ document.getElementById("detailPrice").textContent=money(currentProduct.price);
+ document.getElementById("detailDescription").textContent=currentProduct.description;
+ document.getElementById("detailAdd").onclick=()=>{addToCart(currentProduct.id);closeModal("detailOverlay");openCart()};
+ renderDetailPhoto();
+ showModal("detailOverlay");
+}
+
+function renderDetailPhoto(){
+ const p=currentProduct;
+ document.getElementById("detailImage").src=photo(p.photos[currentPhoto]);
+ document.getElementById("thumbs").innerHTML=p.photos.map((src,i)=>
+  `<img src="${photo(src)}" class="${i===currentPhoto?"selected":""}" alt="Photo ${i+1}" onclick="selectPhoto(${i})">`
+ ).join("");
+}
+
+function selectPhoto(index){currentPhoto=index;renderDetailPhoto()}
+
+function addToCart(id){
+ cart[id]=(cart[id]||0)+1;
+ saveCart();
+}
+
+function changeQty(id,delta){
+ cart[id]=(cart[id]||0)+delta;
+ if(cart[id]<=0)delete cart[id];
+ saveCart();
+ renderCart();
+}
+
+function removeItem(id){
+ delete cart[id];
+ saveCart();
+ renderCart();
+}
+
+function cartTotal(){
+ return Object.entries(cart).reduce((sum,[id,qty])=>sum+getProduct(id).price*qty,0);
+}
+
+function renderCart(){
+ const entries=Object.entries(cart);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,qty])=>{
+  const p=getProduct(id);
+  return `<div class="cart-row">
+   <img src="${photo(p.photos[0])}" alt="${p.name}">
+   <div><h4>${p.name}</h4><small>${money(p.price)}</small>
+    <div class="qty">
+     <button onclick="changeQty(${id},-1)">−</button><span>${qty}</span>
+     <button onclick="changeQty(${id},1)">+</button>
+    </div>
+    <button class="remove" onclick="removeItem(${id})">Supprimer</button>
+   </div>
+   <strong>${money(p.price*qty)}</strong>
+  </div>`;
+ }).join(""):`<div class="empty">Votre panier est vide.</div>`;
+ document.getElementById("cartTotal").textContent=money(cartTotal());
+ document.getElementById("orderButton").disabled=!entries.length;
+}
+
+function openCart(){renderCart();showModal("cartOverlay")}
+function openOrder(){
+ if(!Object.keys(cart).length)return;
+ closeModal("cartOverlay");
+ showModal("orderOverlay");
+}
+
+document.getElementById("orderForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const form=new FormData(event.target);
+ const firstName=String(form.get("firstname")).trim();
+ const total=money(cartTotal());
+ alert(`Merci ${firstName} !\n\nVotre commande de démonstration (${total}) a été simulée.\nAucun paiement ni envoi réel n'a été effectué.`);
+ cart={};
+ saveCart();
+ event.target.reset();
+ closeModal("orderOverlay");
+ renderCart();
+});
+
+setupFilters();
+renderProducts();
+updateCartCount();
 </script>
-</body></html>
+</body>
+</html>
