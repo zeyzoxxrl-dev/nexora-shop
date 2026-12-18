@@ -2,342 +2,1112 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>NEXORA SHOP — Boutique</title>
-<style>
-:root{--dark:#151515;--muted:#777;--line:#eee;--bg:#fafafa}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dark);background:white}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span{font-weight:300}
-.header-actions{display:flex;gap:12px;align-items:center}
-.btn{border:0;background:var(--dark);color:white;padding:12px 17px;border-radius:7px;font-weight:700}
-.btn.light{background:white;color:var(--dark);border:1px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.hero{padding:65px 6%;background:var(--bg);text-align:center}
-.hero small{letter-spacing:3px;color:var(--muted)}
-.hero h1{font-size:clamp(34px,6vw,65px);margin:18px 0 12px}
-.hero p{color:var(--muted);line-height:1.6}
-main{padding:40px 6%}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:25px}
-#search{padding:13px;border:1px solid var(--line);border-radius:7px;min-width:220px;flex:1}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter{border:1px solid var(--line);background:white;padding:11px 14px;border-radius:30px}
-.filter.active{background:var(--dark);color:white}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.product{cursor:pointer;min-width:0}
-.product img{width:100%;aspect-ratio:4/4.7;object-fit:cover;background:#f3f3f3;border-radius:9px}
-.product h3{font-size:15px;margin:12px 0 6px}
-.product p{margin:0;color:var(--muted);font-size:13px}
-.price{font-weight:800;margin-top:9px}
-.tag{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-footer{padding:35px 6%;background:#151515;color:white;text-align:center;margin-top:50px}
-footer p{color:#bbb;font-size:12px;line-height:1.6}
-.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:15px}
-.overlay.show{display:flex}
-.panel{background:white;border-radius:12px;width:min(850px,100%);max-height:92vh;overflow:auto;padding:22px;position:relative}
-.close{position:absolute;right:15px;top:12px;border:0;background:#eee;border-radius:50%;width:35px;height:35px;font-size:20px;z-index:2}
-.detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding-top:20px}
-.detail-main{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#eee}
-.thumbs{display:flex;gap:8px;margin-top:10px;overflow:auto}
-.thumbs img{width:65px;height:65px;object-fit:cover;border-radius:5px;cursor:pointer;border:2px solid transparent}
-.thumbs img.selected{border-color:#111}
-.detail h2{font-size:28px;margin:8px 0}
-.detail p{line-height:1.6;color:#666}
-.detail .price{font-size:23px}
-.cart-row{display:grid;grid-template-columns:75px 1fr auto;gap:13px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
-.cart-row img{width:75px;height:80px;object-fit:cover;border-radius:6px}
-.cart-row h4{margin:0 0 6px}
-.cart-row small{color:var(--muted)}
-.qty{display:flex;align-items:center;gap:9px;margin-top:9px}
-.qty button{border:1px solid var(--line);background:white;border-radius:5px;width:28px;height:28px}
-.remove{border:0;background:none;color:#a33;font-size:12px;margin-top:5px}
-.total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:20px 0}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-grid input,.form-grid select{width:100%;padding:13px;border:1px solid var(--line);border-radius:6px}
-.form-grid .full{grid-column:1/-1}
-.notice{font-size:12px;color:#777;line-height:1.5;background:#f6f6f6;padding:12px;border-radius:7px}
-.empty{text-align:center;padding:40px 10px;color:#777}
-@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){
- header{padding:0 4%;height:62px}.logo{font-size:19px}
- .hero{padding:48px 5%}main{padding:28px 4%}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
- .detail{grid-template-columns:1fr;gap:15px}
- .detail h2{font-size:23px}
- .panel{padding:17px}
- .form-grid{grid-template-columns:1fr}
- .form-grid .full{grid-column:auto}
- .cart-row{grid-template-columns:62px 1fr auto;gap:9px}
- .cart-row img{width:62px;height:70px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>NEXORA SHOP</title>
+  <style>
+    :root {
+      --dark: #171717;
+      --muted: #777;
+      --line: #eaeaea;
+      --soft: #f7f7f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--dark);
+      background: white;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-btn {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 30px;
+      padding: 10px 15px;
+    }
+
+    .hero {
+      padding: 65px 6% 45px;
+      background: var(--soft);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 58px);
+      margin: 0 0 15px;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 35px 5%;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 190px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      background: white;
+      padding: 11px 15px;
+      border-radius: 30px;
+    }
+
+    .filter.active {
+      background: var(--dark);
+      color: white;
+      border-color: var(--dark);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product {
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .product img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: var(--soft);
+      border-radius: 10px;
+      display: block;
+    }
+
+    .product h3 {
+      font-size: 15px;
+      margin: 12px 0 5px;
+    }
+
+    .product p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .product-price {
+      font-weight: bold;
+      color: var(--dark) !important;
+      margin-top: 8px !important;
+    }
+
+    .section-title {
+      margin: 45px 0 20px;
+      font-size: 24px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(0,0,0,.5);
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .overlay.open {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 14px;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 12px;
+      border: 0;
+      background: white;
+      font-size: 27px;
+      z-index: 2;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding-top: 20px;
+    }
+
+    .main-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--soft);
+    }
+
+    .thumbnails {
+      display: flex;
+      gap: 9px;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+
+    .thumbnails img {
+      width: 65px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .thumbnails img.selected {
+      border-color: var(--dark);
+    }
+
+    .detail-info {
+      padding-top: 20px;
+    }
+
+    .detail-info h2 {
+      font-size: 28px;
+      margin: 0 0 12px;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .price {
+      font-size: 23px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .primary {
+      background: var(--dark);
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 14px 18px;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .secondary {
+      background: white;
+      color: var(--dark);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 15px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-item img {
+      width: 65px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .quantity button {
+      border: 1px solid var(--line);
+      background: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+    }
+
+    .remove {
+      color: #b42318;
+      background: white;
+      border: 0;
+      padding: 5px;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 20px 0;
+    }
+
+    .form-group {
+      margin: 14px 0;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 13px;
+      border-radius: 7px;
+      background: white;
+    }
+
+    .notice {
+      background: #f5f5f5;
+      padding: 13px;
+      border-radius: 8px;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 15px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 35px 15px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      .products {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 15px 4%;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .detail-info {
+        padding-top: 5px;
+      }
+
+      .modal {
+        padding: 18px;
+      }
+
+      .overlay {
+        padding: 10px;
+      }
+
+      .hero {
+        padding: 45px 5%;
+      }
+    }
+  </style>
 </head>
 <body>
 
 <header>
- <div class="logo">NEXORA <span>SHOP</span></div>
- <div class="header-actions">
-  <button class="btn light" onclick="openCart()">Panier (<span id="cartCount">0</span>)</button>
- </div>
+  <div class="logo">NEXORA SHOP</div>
+  <div class="header-actions">
+    <button class="header-btn" onclick="openCart()">
+      Panier (<span id="cart-count">0</span>)
+    </button>
+  </div>
 </header>
 
 <section class="hero">
- <small>COLLECTION NOUVELLE GÉNÉRATION</small>
- <h1>Le style, autrement.</h1>
- <p>Découvrez notre sélection d'accessoires, de technologie et de lifestyle.</p>
- <button class="btn" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})">Découvrir la collection</button>
+  <h1>Découvrez NEXORA.</h1>
+  <p>Une sélection d'articles pour votre quotidien.</p>
 </section>
 
-<main id="catalogue">
- <div class="toolbar">
-  <input id="search" type="search" placeholder="Rechercher un produit..." oninput="renderProducts()">
-  <div class="filters" id="filters"></div>
- </div>
- <div class="grid" id="products"></div>
+<main>
+  <div class="toolbar">
+    <input
+      id="search"
+      type="search"
+      placeholder="Rechercher un produit..."
+      oninput="renderProducts()"
+    >
+    <div class="filters" id="filters"></div>
+  </div>
+
+  <h2 class="section-title">Notre catalogue</h2>
+  <div class="products" id="products"></div>
 </main>
 
-<footer>
- <div class="logo">NEXORA <span>SHOP</span></div>
- <p>Boutique de démonstration — produits fictifs, commandes simulées et aucun paiement réel collecté.</p>
- <p>© 2026 NEXORA SHOP</p>
-</footer>
-
 <!-- Fiche produit -->
-<div class="overlay" id="detailOverlay" onclick="outsideClose(event,'detailOverlay')">
- <div class="panel">
-  <button class="close" onclick="closeModal('detailOverlay')">×</button>
-  <div class="detail">
-   <div>
-    <img id="detailImage" class="detail-main" alt="Photo du produit">
-    <div class="thumbs" id="thumbs"></div>
-   </div>
-   <div>
-    <div class="tag" id="detailCategory"></div>
-    <h2 id="detailName"></h2>
-    <div class="price" id="detailPrice"></div>
-    <p id="detailDescription"></p>
-    <p>Produit fictif proposé dans le cadre de la démonstration NEXORA SHOP.</p>
-    <button class="btn" id="detailAdd">Ajouter au panier</button>
-   </div>
+<div class="overlay" id="product-overlay" onclick="outsideClose(event, 'product-overlay')">
+  <div class="modal">
+    <button class="close" onclick="closeOverlay('product-overlay')" aria-label="Fermer">×</button>
+    <div id="product-detail"></div>
   </div>
- </div>
 </div>
 
 <!-- Panier -->
-<div class="overlay" id="cartOverlay" onclick="outsideClose(event,'cartOverlay')">
- <div class="panel">
-  <button class="close" onclick="closeModal('cartOverlay')">×</button>
-  <h2>Mon panier</h2>
-  <div id="cartItems"></div>
-  <div class="total"><span>Total</span><span id="cartTotal">0,00 €</span></div>
-  <button class="btn" style="width:100%" id="orderButton" onclick="openOrder()">Continuer vers la commande</button>
-  <p class="notice">Cette boutique est une démonstration. Aucune commande réelle ne sera envoyée.</p>
- </div>
+<div class="overlay" id="cart-overlay" onclick="outsideClose(event, 'cart-overlay')">
+  <div class="modal">
+    <button class="close" onclick="closeOverlay('cart-overlay')" aria-label="Fermer">×</button>
+    <h2>Votre panier</h2>
+    <div id="cart-content"></div>
+    <div class="total">
+      <span>Total</span>
+      <span id="cart-total">0,00 €</span>
+    </div>
+    <button class="primary" onclick="openOrder()">Continuer</button>
+    <div class="notice">
+      Démonstration : aucune commande réelle ni aucun paiement ne sont effectués.
+    </div>
+  </div>
 </div>
 
 <!-- Formulaire de commande -->
-<div class="overlay" id="orderOverlay" onclick="outsideClose(event,'orderOverlay')">
- <div class="panel">
-  <button class="close" onclick="closeModal('orderOverlay')">×</button>
-  <h2>Informations de commande</h2>
-  <p style="color:#777">Remplissez le formulaire de démonstration.</p>
-  <form id="orderForm">
-   <div class="form-grid">
-    <input required name="firstname" placeholder="Prénom">
-    <input required name="lastname" placeholder="Nom">
-    <input required type="email" name="email" placeholder="Adresse e-mail" class="full">
-    <input required name="address" placeholder="Adresse" class="full">
-    <input required name="city" placeholder="Ville">
-    <input required name="postal" placeholder="Code postal">
-    <select name="country" class="full">
-     <option value="France">France</option>
-     <option value="Belgique">Belgique</option>
-     <option value="Suisse">Suisse</option>
-     <option value="Luxembourg">Luxembourg</option>
-    </select>
-   </div>
-   <p class="notice">Simulation uniquement : les informations ne sont pas envoyées à un commerçant et aucun paiement n'est effectué.</p>
-   <button class="btn" type="submit" style="width:100%">Valider la simulation</button>
-  </form>
- </div>
+<div class="overlay" id="order-overlay" onclick="outsideClose(event, 'order-overlay')">
+  <div class="modal">
+    <button class="close" onclick="closeOverlay('order-overlay')" aria-label="Fermer">×</button>
+    <h2>Informations de commande</h2>
+
+    <form id="order-form">
+      <div class="form-group">
+        <label for="firstname">Prénom</label>
+        <input id="firstname" name="firstname" required autocomplete="given-name">
+      </div>
+
+      <div class="form-group">
+        <label for="lastname">Nom</label>
+        <input id="lastname" name="lastname" required autocomplete="family-name">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label for="address">Adresse de livraison</label>
+        <input id="address" name="address" required autocomplete="street-address">
+      </div>
+
+      <div class="form-group">
+        <label for="city">Ville</label>
+        <input id="city" name="city" required autocomplete="address-level2">
+      </div>
+
+      <div class="form-group">
+        <label for="postcode">Code postal</label>
+        <input id="postcode" name="postcode" required autocomplete="postal-code">
+      </div>
+
+      <button class="primary" type="submit">Valider la démonstration</button>
+    </form>
+
+    <div class="notice">
+      Ce formulaire est uniquement une simulation. Les informations ne sont pas envoyées
+      ni enregistrées par un serveur.
+    </div>
+  </div>
 </div>
 
+<footer>
+  © 2026 NEXORA SHOP — Boutique de démonstration.
+  Produits fictifs, aucune transaction réelle.
+</footer>
+
 <script>
-const photo = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
+"use strict";
+
+/* ---------------- PRODUITS ---------------- */
 
 const products = [
- {id:1,name:"Casque Nova",category:"Technologie",price:79.90,description:"Un casque audio fictif au design épuré, pensé pour accompagner vos journées.",photos:["photo-1505740420928-5e560c06d30e","photo-1546435770-a3e426bf472b","photo-1484704849700-f032a568e944"]},
- {id:2,name:"Montre Horizon",category:"Technologie",price:119.90,description:"Une montre connectée de démonstration au style contemporain.",photos:["photo-1523275335684-37898b6baf30","photo-1524805444758-089113d48a6d","photo-1508685096489-7aacd43bd3b1"]},
- {id:3,name:"Sac Urban",category:"Mode",price:49.90,description:"Un sac polyvalent pour les déplacements du quotidien.",photos:["photo-1553062407-98eeb64c6a62","photo-1548036328-c9fa89d128fa","photo-1584917865442-de89df76afd3"]},
- {id:4,name:"Sneakers Motion",category:"Mode",price:89.90,description:"Des baskets fictives au look sportif et moderne.",photos:["photo-1542291026-7eec264c27ff","photo-1495555961986-6d4c1ecb7be3","photo-1460353581641-37baddab0fa2"]},
- {id:5,name:"Lampe Aura",category:"Maison",price:39.90,description:"Une lampe décorative pour créer une ambiance douce.",photos:["photo-1507473885765-e6ed057f782c","photo-1507473885765-e6ed057f782c","photo-1513506003901-1e6a229e2d15"]},
- {id:6,name:"Enceinte Pulse",category:"Technologie",price:59.90,description:"Une enceinte compacte au design minimaliste.",photos:["photo-1608043152269-423dbba4e7e1","photo-1608156639585-b3a032ef9689","photo-1589003077984-894e133d abad"]},
- {id:7,name:"Lunettes Solar",category:"Mode",price:34.90,description:"Des lunettes de soleil fictives à l'allure intemporelle.",photos:["photo-1511499767150-a48a237f0083","photo-1517841905240-472988babdf9","photo-1473496169904-658ba7c44d8a"]},
- {id:8,name:"Gourde Flow",category:"Lifestyle",price:24.90,description:"Une gourde réutilisable pour accompagner vos activités.",photos:["photo-1602143407151-7111542de6e8","photo-1523362628745-0c100150b504","photo-1608270586620-248524c67de9"]},
- {id:9,name:"Clavier Studio",category:"Technologie",price:69.90,description:"Un clavier de bureau fictif au style soigné.",photos:["photo-1587829741301-dc798b83add3","photo-1595225476474-87563907a212","photo-1511467687858-23d96c32e4ae"]},
- {id:10,name:"Fauteuil Cloud",category:"Maison",price:199.90,description:"Un fauteuil décoratif pour un intérieur contemporain.",photos:["photo-1505693416388-ac5ce068fe85","photo-1567538096630-e0c55bd6374c","photo-1598300056393-4aac492f4344"]},
- {id:11,name:"Portefeuille Slim",category:"Mode",price:29.90,description:"Un portefeuille compact et discret.",photos:["photo-1627123424574-724758594e93","photo-1553062407-98eeb64c6a62","photo-1622560480654-d96214fdc887"]},
- {id:12,name:"Appareil instantané",category:"Technologie",price:99.90,description:"Un appareil photo instantané fictif pour immortaliser vos moments.",photos:["photo-1516035069371-29a1b244cc32","photo-1510127034890-1e5899a88a20","photo-1452780212940-6f5c0d14d848"]},
- {id:13,name:"Diffuseur Zen",category:"Maison",price:44.90,description:"Un objet décoratif pour une atmosphère apaisante.",photos:["photo-1608571423902-eed4a5ad8108","photo-1602874801007-bd458bb1b8b6","photo-1603006905003-be475563bc59"]},
- {id:14,name:"Tapis Nomad",category:"Maison",price:74.90,description:"Un tapis décoratif fictif pour personnaliser votre espace.",photos:["photo-1600166898405-da9535204843","photo-1600210492486-724fe5c67fb0","photo-1600607687939-ce8a6c25118c"]},
- {id:15,name:"Sacoche Explorer",category:"Lifestyle",price:54.90,description:"Une sacoche pratique pour les sorties et les voyages.",photos:["photo-1553062407-98eeb64c6a62","photo-1551232864-3f0890e580d9","photo-1544816155-12df9643f363"]},
- {id:16,name:"Lampe de bureau",category:"Maison",price:32.90,description:"Une lampe de bureau au design sobre.",photos:["photo-1507473885765-e6ed057f782c","photo-1494438639946-1ebd1d20bf85","photo-1513506003901-1e6a229e2d15"]},
- {id:17,name:"Sac de sport",category:"Lifestyle",price:42.90,description:"Un sac fictif pour transporter vos affaires de sport.",photos:["photo-1553062407-98eeb64c6a62","photo-1547949003-9792a18a2601","photo-1581605405669-fcdf81165afa"]},
- {id:18,name:"Support ordinateur",category:"Technologie",price:27.90,description:"Un support de bureau pour organiser votre espace de travail.",photos:["photo-1527864550417-7fd91fc51a46","photo-1496181133206-80ce9b88a853","photo-1517336714731-489689fd1ca8"]},
- {id:19,name:"Coussin Soft",category:"Maison",price:19.90,description:"Un coussin décoratif pour votre intérieur.",photos:["photo-1584100936595-c0654b55a2e2","photo-1583847268964-b28dc8f51f92","photo-1616486338812-3dadae4b4ace"]},
- {id:20,name:"Carnet Atelier",category:"Lifestyle",price:14.90,description:"Un carnet fictif pour noter vos idées et projets.",photos:["photo-1531346878377-a5be20888e57","photo-1517842645767-c639042777db","photo-1544816155-12df9643f363"]}
+  {
+    id: 1,
+    name: "Casque audio",
+    category: "Électronique",
+    price: 49.90,
+    description: "Un casque audio fictif au design moderne.",
+    photos: [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900",
+      "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=900",
+      "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=900"
+    ]
+  },
+  {
+    id: 2,
+    name: "Montre moderne",
+    category: "Accessoires",
+    price: 79.90,
+    description: "Une montre au style minimaliste.",
+    photos: [
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900",
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=900",
+      "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=900"
+    ]
+  },
+  {
+    id: 3,
+    name: "Sac quotidien",
+    category: "Mode",
+    price: 39.90,
+    description: "Un sac pratique pour les déplacements.",
+    photos: [
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900",
+      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=900"
+    ]
+  },
+  {
+    id: 4,
+    name: "Lampe design",
+    category: "Maison",
+    price: 34.90,
+    description: "Une lampe décorative pour votre intérieur.",
+    photos: [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900",
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900",
+      "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=900"
+    ]
+  },
+  {
+    id: 5,
+    name: "Chaussures urbaines",
+    category: "Mode",
+    price: 59.90,
+    description: "Des chaussures fictives au style urbain.",
+    photos: [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900",
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900",
+      "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=900"
+    ]
+  },
+  {
+    id: 6,
+    name: "Enceinte Bluetooth",
+    category: "Électronique",
+    price: 44.90,
+    description: "Une enceinte compacte pour écouter de la musique.",
+    photos: [
+      "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=900",
+      "https://images.unsplash.com/photo-1589003077984-894e133dabab?w=900",
+      "https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=900"
+    ]
+  },
+  {
+    id: 7,
+    name: "Lunettes de soleil",
+    category: "Accessoires",
+    price: 24.90,
+    description: "Une paire de lunettes au look intemporel.",
+    photos: [
+      "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=900",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=900",
+      "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=900"
+    ]
+  },
+  {
+    id: 8,
+    name: "Gourde réutilisable",
+    category: "Maison",
+    price: 19.90,
+    description: "Une gourde réutilisable pour le quotidien.",
+    photos: [
+      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=900",
+      "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=900",
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900"
+    ]
+  },
+  {
+    id: 9,
+    name: "Clavier compact",
+    category: "Électronique",
+    price: 54.90,
+    description: "Un clavier compact pour ordinateur.",
+    photos: [
+      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=900",
+      "https://images.unsplash.com/photo-1595225476474-87563907a212?w=900",
+      "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=900"
+    ]
+  },
+  {
+    id: 10,
+    name: "Sweat classique",
+    category: "Mode",
+    price: 42.90,
+    description: "Un sweat confortable au design simple.",
+    photos: [
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900",
+      "https://images.unsplash.com/photo-1578681994506-b8f463449011?w=900",
+      "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900"
+    ]
+  },
+  {
+    id: 11,
+    name: "Sac à dos",
+    category: "Accessoires",
+    price: 36.90,
+    description: "Un sac à dos pratique pour les sorties.",
+    photos: [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900",
+      "https://images.unsplash.com/photo-1622560480654-d96214fdc887?w=900",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=900"
+    ]
+  },
+  {
+    id: 12,
+    name: "Vase décoratif",
+    category: "Maison",
+    price: 22.90,
+    description: "Un vase décoratif pour votre intérieur.",
+    photos: [
+      "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=900",
+      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=900",
+      "https://images.unsplash.com/photo-1576020799627-aeac74d5805b?w=900"
+    ]
+  },
+  {
+    id: 13,
+    name: "Souris sans fil",
+    category: "Électronique",
+    price: 29.90,
+    description: "Une souris sans fil pour votre bureau.",
+    photos: [
+      "https://images.unsplash.com/photo-1527814050087-3793815479db?w=900",
+      "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=900",
+      "https://images.unsplash.com/photo-1613141412501-9012977f1969?w=900"
+    ]
+  },
+  {
+    id: 14,
+    name: "Portefeuille",
+    category: "Accessoires",
+    price: 18.90,
+    description: "Un portefeuille au format compact.",
+    photos: [
+      "https://images.unsplash.com/photo-1627123424574-724758594e93?w=900",
+      "https://images.unsplash.com/photo-1622560480654-d96214fdc887?w=900",
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900"
+    ]
+  },
+  {
+    id: 15,
+    name: "Coussin décoratif",
+    category: "Maison",
+    price: 16.90,
+    description: "Un coussin pour apporter une touche déco.",
+    photos: [
+      "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=900",
+      "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=900",
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900"
+    ]
+  },
+  {
+    id: 16,
+    name: "T-shirt essentiel",
+    category: "Mode",
+    price: 19.90,
+    description: "Un t-shirt simple pour tous les jours.",
+    photos: [
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900",
+      "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=900",
+      "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900"
+    ]
+  },
+  {
+    id: 17,
+    name: "Support ordinateur",
+    category: "Électronique",
+    price: 27.90,
+    description: "Un support de bureau pour ordinateur portable.",
+    photos: [
+      "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=900",
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=900",
+      "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=900"
+    ]
+  },
+  {
+    id: 18,
+    name: "Casquette",
+    category: "Mode",
+    price: 21.90,
+    description: "Une casquette au style décontracté.",
+    photos: [
+      "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=900",
+      "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=900",
+      "https://images.unsplash.com/photo-1534215754734-18e55d13e346?w=900"
+    ]
+  },
+  {
+    id: 19,
+    name: "Diffuseur décoratif",
+    category: "Maison",
+    price: 31.90,
+    description: "Un objet décoratif pour votre espace de vie.",
+    photos: [
+      "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900",
+      "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=900",
+      "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=900"
+    ]
+  },
+  {
+    id: 20,
+    name: "Pochette",
+    category: "Accessoires",
+    price: 25.90,
+    description: "Une pochette pratique pour transporter vos essentiels.",
+    photos: [
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900",
+      "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=900",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900"
+    ]
+  }
 ];
 
-// Corrige une éventuelle faute de saisie dans l'identifiant photo.
-products[5].photos[2]="photo-1589003077984-894e133dabab";
+/* ---------------- OUTILS ---------------- */
 
-let cart = {};
-try { cart = JSON.parse(localStorage.getItem("nexora-cart") || "{}") || {}; }
-catch { cart = {}; }
+const euro = value =>
+  new Intl.NumberFormat("fr-FR", {
+    style: "currency",
+    currency: "EUR"
+  }).format(value);
 
-let activeCategory="Tous";
-let currentProduct=null;
-let currentPhoto=0;
-
-const money = n => n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
-const getProduct = id => products.find(p=>p.id===Number(id));
-
-function saveCart(){
- localStorage.setItem("nexora-cart",JSON.stringify(cart));
- updateCartCount();
+function getProduct(id) {
+  return products.find(product => product.id === Number(id));
 }
 
-function updateCartCount(){
- document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+/* ---------------- PANIER PERSISTANT ---------------- */
+
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("nexora-cart") || "[]");
+
+    if (!Array.isArray(saved)) return [];
+
+    return saved
+      .filter(item =>
+        item &&
+        getProduct(item.id) &&
+        Number.isSafeInteger(item.quantity) &&
+        item.quantity > 0
+      )
+      .map(item => ({
+        id: Number(item.id),
+        quantity: Math.min(item.quantity, 99)
+      }));
+  } catch {
+    return [];
+  }
 }
 
-function setupFilters(){
- const categories=["Tous",...new Set(products.map(p=>p.category))];
- document.getElementById("filters").innerHTML=categories.map(c=>
-  `<button class="filter ${c===activeCategory?"active":""}" onclick="setCategory('${c}')">${c}</button>`
- ).join("");
+let cart = loadCart();
+let activeCategory = "Tous";
+
+function saveCart() {
+  try {
+    localStorage.setItem("nexora-cart", JSON.stringify(cart));
+  } catch (error) {
+    console.warn("Le panier ne peut pas être sauvegardé sur cet appareil.");
+  }
 }
 
-function setCategory(category){
- activeCategory=category;
- setupFilters();
- renderProducts();
+function cartQuantity() {
+  return cart.reduce((sum, item) => sum + item.quantity, 0);
 }
 
-function renderProducts(){
- const term=document.getElementById("search").value.toLowerCase();
- const filtered=products.filter(p=>
-  (activeCategory==="Tous"||p.category===activeCategory) &&
-  (p.name.toLowerCase().includes(term)||p.category.toLowerCase().includes(term))
- );
- document.getElementById("products").innerHTML=filtered.length?filtered.map(p=>`
-  <article class="product" onclick="openDetail(${p.id})">
-   <img src="${photo(p.photos[0])}" alt="${p.name}" loading="lazy">
-   <div class="tag">${p.category}</div>
-   <h3>${p.name}</h3>
-   <p>Voir le produit →</p>
-   <div class="price">${money(p.price)}</div>
-  </article>
- `).join(""):`<p>Aucun produit trouvé.</p>`;
+function cartTotal() {
+  return cart.reduce((sum, item) => {
+    const product = getProduct(item.id);
+    return sum + (product ? product.price * item.quantity : 0);
+  }, 0);
 }
 
-function showModal(id){document.getElementById(id).classList.add("show")}
-function closeModal(id){document.getElementById(id).classList.remove("show")}
-function outsideClose(event,id){if(event.target.id===id)closeModal(id)}
-
-function openDetail(id){
- currentProduct=getProduct(id);
- currentPhoto=0;
- document.getElementById("detailCategory").textContent=currentProduct.category;
- document.getElementById("detailName").textContent=currentProduct.name;
- document.getElementById("detailPrice").textContent=money(currentProduct.price);
- document.getElementById("detailDescription").textContent=currentProduct.description;
- document.getElementById("detailAdd").onclick=()=>{addToCart(currentProduct.id);closeModal("detailOverlay");openCart()};
- renderDetailPhoto();
- showModal("detailOverlay");
+function updateCartCount() {
+  document.getElementById("cart-count").textContent = cartQuantity();
 }
 
-function renderDetailPhoto(){
- const p=currentProduct;
- document.getElementById("detailImage").src=photo(p.photos[currentPhoto]);
- document.getElementById("thumbs").innerHTML=p.photos.map((src,i)=>
-  `<img src="${photo(src)}" class="${i===currentPhoto?"selected":""}" alt="Photo ${i+1}" onclick="selectPhoto(${i})">`
- ).join("");
+/* ---------------- CATALOGUE ---------------- */
+
+function renderFilters() {
+  const categories = [
+    "Tous",
+    ...new Set(products.map(product => product.category))
+  ];
+
+  document.getElementById("filters").innerHTML =
+    categories.map(category => `
+      <button
+        class="filter ${activeCategory === category ? "active" : ""}"
+        onclick="setCategory('${category}')"
+      >
+        ${category}
+      </button>
+    `).join("");
 }
 
-function selectPhoto(index){currentPhoto=index;renderDetailPhoto()}
-
-function addToCart(id){
- cart[id]=(cart[id]||0)+1;
- saveCart();
+function setCategory(category) {
+  activeCategory = category;
+  renderFilters();
+  renderProducts();
 }
 
-function changeQty(id,delta){
- cart[id]=(cart[id]||0)+delta;
- if(cart[id]<=0)delete cart[id];
- saveCart();
- renderCart();
+function renderProducts() {
+  const search = document.getElementById("search").value
+    .trim()
+    .toLowerCase();
+
+  const filtered = products.filter(product => {
+    const matchesCategory =
+      activeCategory === "Tous" ||
+      product.category === activeCategory;
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.category.toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const container = document.getElementById("products");
+
+  if (!filtered.length) {
+    container.innerHTML = "<p>Aucun produit trouvé.</p>";
+    return;
+  }
+
+  container.innerHTML = filtered.map(product => `
+    <article
+      class="product"
+      onclick="openProduct(${product.id})"
+      tabindex="0"
+      role="button"
+      aria-label="Voir ${product.name}"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProduct(${product.id})}"
+    >
+      <img
+        src="${product.photos[0]}"
+        alt="${product.name}"
+        loading="lazy"
+        onerror="this.style.opacity='.25'"
+      >
+      <h3>${product.name}</h3>
+      <p>${product.category}</p>
+      <p class="product-price">${euro(product.price)}</p>
+    </article>
+  `).join("");
 }
 
-function removeItem(id){
- delete cart[id];
- saveCart();
- renderCart();
-}
+/* ---------------- FICHE PRODUIT ---------------- */
 
-function cartTotal(){
- return Object.entries(cart).reduce((sum,[id,qty])=>sum+getProduct(id).price*qty,0);
-}
+function openProduct(id) {
+  const product = getProduct(id);
+  if (!product) return;
 
-function renderCart(){
- const entries=Object.entries(cart);
- document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,qty])=>{
-  const p=getProduct(id);
-  return `<div class="cart-row">
-   <img src="${photo(p.photos[0])}" alt="${p.name}">
-   <div><h4>${p.name}</h4><small>${money(p.price)}</small>
-    <div class="qty">
-     <button onclick="changeQty(${id},-1)">−</button><span>${qty}</span>
-     <button onclick="changeQty(${id},1)">+</button>
+  document.getElementById("product-detail").innerHTML = `
+    <div class="detail-grid">
+      <div>
+        <img
+          class="main-photo"
+          id="detail-main-photo"
+          src="${product.photos[0]}"
+          alt="${product.name}"
+        >
+
+        <div class="thumbnails">
+          ${product.photos.map((photo, index) => `
+            <img
+              src="${photo}"
+              alt="Photo ${index + 1} de ${product.name}"
+              class="${index === 0 ? "selected" : ""}"
+              onclick="changePhoto(this, '${photo}')"
+            >
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="detail-info">
+        <p class="muted">${product.category}</p>
+        <h2>${product.name}</h2>
+        <p class="muted">${product.description}</p>
+        <div class="price">${euro(product.price)}</div>
+
+        <button class="primary" onclick="addToCart(${product.id})">
+          Ajouter au panier
+        </button>
+        <p class="muted">Produit fictif de démonstration.</p>
+      </div>
     </div>
-    <button class="remove" onclick="removeItem(${id})">Supprimer</button>
-   </div>
-   <strong>${money(p.price*qty)}</strong>
-  </div>`;
- }).join(""):`<div class="empty">Votre panier est vide.</div>`;
- document.getElementById("cartTotal").textContent=money(cartTotal());
- document.getElementById("orderButton").disabled=!entries.length;
+  `;
+
+  showOverlay("product-overlay");
 }
 
-function openCart(){renderCart();showModal("cartOverlay")}
-function openOrder(){
- if(!Object.keys(cart).length)return;
- closeModal("cartOverlay");
- showModal("orderOverlay");
+function changePhoto(element, photo) {
+  document.getElementById("detail-main-photo").src = photo;
+
+  document.querySelectorAll(".thumbnails img").forEach(image => {
+    image.classList.remove("selected");
+  });
+
+  element.classList.add("selected");
 }
 
-document.getElementById("orderForm").addEventListener("submit",event=>{
- event.preventDefault();
- const form=new FormData(event.target);
- const firstName=String(form.get("firstname")).trim();
- const total=money(cartTotal());
- alert(`Merci ${firstName} !\n\nVotre commande de démonstration (${total}) a été simulée.\nAucun paiement ni envoi réel n'a été effectué.`);
- cart={};
- saveCart();
- event.target.reset();
- closeModal("orderOverlay");
- renderCart();
+/* ---------------- AJOUT PANIER ---------------- */
+
+function addToCart(id) {
+  const product = getProduct(id);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    if (existing.quantity >= 99) {
+      alert("Quantité maximale atteinte.");
+      return;
+    }
+    existing.quantity++;
+  } else {
+    cart.push({ id, quantity: 1 });
+  }
+
+  saveCart();
+  updateCartCount();
+  closeOverlay("product-overlay");
+  alert("Produit ajouté au panier !");
+}
+
+/* ---------------- AFFICHAGE PANIER ---------------- */
+
+function openCart() {
+  renderCart();
+  showOverlay("cart-overlay");
+}
+
+function renderCart() {
+  const container = document.getElementById("cart-content");
+
+  if (!cart.length) {
+    container.innerHTML = "<p>Votre panier est vide.</p>";
+  } else {
+    container.innerHTML = cart.map(item => {
+      const product = getProduct(item.id);
+      if (!product) return "";
+
+      return `
+        <div class="cart-item">
+          <img src="${product.photos[0]}" alt="${product.name}">
+          <div class="cart-item-info">
+            <strong>${product.name}</strong>
+            <span>${euro(product.price)}</span>
+            <div class="quantity">
+              <button onclick="changeQuantity(${item.id}, -1)">−</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQuantity(${item.id}, 1)">+</button>
+            </div>
+          </div>
+          <button class="remove" onclick="removeFromCart(${item.id})">
+            Retirer
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("cart-total").textContent = euro(cartTotal());
+  updateCartCount();
+}
+
+function changeQuantity(id, amount) {
+  const item = cart.find(entry => entry.id === id);
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(entry => entry.id !== id);
+  } else if (item.quantity > 99) {
+    item.quantity = 99;
+  }
+
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  renderCart();
+}
+
+/* ---------------- FORMULAIRE ---------------- */
+
+function openOrder() {
+  if (!cart.length) {
+    alert("Votre panier est vide.");
+    return;
+  }
+
+  closeOverlay("cart-overlay");
+  showOverlay("order-overlay");
+}
+
+document.getElementById("order-form").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!cart.length) {
+    alert("Votre panier est vide.");
+    closeOverlay("order-overlay");
+    return;
+  }
+
+  alert(
+    "Merci ! Cette commande est une simulation. " +
+    "Aucun paiement ni aucune commande réelle n'ont été effectués."
+  );
+
+  cart = [];
+  saveCart();
+  updateCartCount();
+  renderCart();
+  closeOverlay("order-overlay");
+  event.target.reset();
 });
 
-setupFilters();
+/* ---------------- FENÊTRES ---------------- */
+
+function showOverlay(id) {
+  document.getElementById(id).classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeOverlay(id) {
+  document.getElementById(id).classList.remove("open");
+
+  if (!document.querySelector(".overlay.open")) {
+    document.body.style.overflow = "";
+  }
+}
+
+function outsideClose(event, id) {
+  if (event.target.id === id) {
+    closeOverlay(id);
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    document.querySelectorAll(".overlay.open").forEach(overlay => {
+      closeOverlay(overlay.id);
+    });
+  }
+});
+
+/* ---------------- INITIALISATION ---------------- */
+
+renderFilters();
 renderProducts();
 updateCartCount();
 </script>
+
 </body>
 </html>
